@@ -31,7 +31,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 	<!-- the text size set in the system (a phone) scales the page: the sizes are in rem and the root size is not set -->
 	<meta name="text-scale" content="scale">
-	<link rel="icon" href="./assets/favicon-CmwL7Drz.svg" type="image/svg+xml">
+	<link rel="icon" href="./assets/favicon-CmwL7Drz.svg" type="image/svg+xml">
 	<style>
 		/* the button of the layout panel of the demo */
 		.demo-customize { position: fixed; right: 1rem; bottom: 1rem; z-index: 1030; box-shadow: var(--bs-box-shadow); }
@@ -39,13 +39,12 @@
 	</style>
 	<title>Sortable – Compostrap</title>
 	<meta name="description" content="Sortable – a demo page of Compostrap, the Bootstrap 5.3 theme with modules for administrations and websites.">
-  <script type="module" crossorigin src="./assets/sortable-DkRneirV.js"></script>
+  <script type="module" crossorigin src="./assets/sortable-CuLwO9Zl.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/tooltip-Rq7Ha5xu.js">
-  <link rel="modulepreload" crossorigin href="./assets/perfect-scrollbar.esm-B_Lxr5KX.js">
+  <link rel="modulepreload" crossorigin href="./assets/chart-COm4sIJz.js">
   <link rel="modulepreload" crossorigin href="./assets/number-input-C4SGKGpM.js">
   <link rel="modulepreload" crossorigin href="./assets/otp-input-CX9Ws1xX.js">
-  <link rel="stylesheet" crossorigin href="./assets/perfect-scrollbar-CQwwu-JK.css">
-  <link rel="stylesheet" crossorigin href="./assets/compostrap-BKKRGGIg.css">
+  <link rel="stylesheet" crossorigin href="./assets/compostrap-KPIyr2Se.css">
 </head>
 
 <body>
@@ -203,6 +202,14 @@
 									<a href="sortable.html" class="list-link link-current">
 										<div class="clearfix">
 											<div class="float-start"><span class="list-icon"><i class="bi bi-arrow-down-up"></i></span>Sortable</div>
+											<div class="float-end"></div>
+										</div>
+									</a>
+								</li>
+								<li>
+									<a href="tree.html" class="list-link">
+										<div class="clearfix">
+											<div class="float-start"><span class="list-icon"><i class="bi bi-diagram-3"></i></span>Tree</div>
 											<div class="float-end"></div>
 										</div>
 									</a>
@@ -538,39 +545,240 @@
 
 			<div class="row g-3 mb-3">
 				<!-- a plain list: the rows are moved by their handle of dots, the rest of a row stays a link or a text -->
-				<div class="col-xl-5">
-					<div class="content-box h-100">
+				<div class="col-xl-5 d-flex flex-column gap-3">
+					<div class="content-box">
 						<header class="mb-4 pb-2 border-bottom">
 							<h1 class="h5 mb-1">Sortable list</h1>
-							<p class="mb-0 text-body-secondary">Drag a row by its dots, or focus the dots and use Space and the arrows.</p>
+							<p class="mb-0 text-body-secondary">Drag a row by its dots, focus the dots and use Space and the arrows, or move it a step by its menu.</p>
 						</header>
 						<ul class="list-group sortable" id="demo-team">
 							<li class="list-group-item sortable-item" data-id="1">
 								<button type="button" class="sortable-handle" aria-label="Move Jan Novák"></button>
 								<span class="avatar theme-primary">JN</span>
 								<span class="list-row-text">Jan Novák<small>Editor in chief</small></span>
+								<div class="dropdown ms-auto">
+									<button type="button" class="btn btn-xs btn-icon btn-text" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions of Jan Novák"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+									<ul class="dropdown-menu dropdown-menu-end">
+										<li><button type="button" class="dropdown-item" data-sortable-move="up"><i class="bi bi-arrow-up me-2" aria-hidden="true"></i>Move up</button></li>
+										<li><button type="button" class="dropdown-item" data-sortable-move="down"><i class="bi bi-arrow-down me-2" aria-hidden="true"></i>Move down</button></li>
+									</ul>
+								</div>
 							</li>
 							<li class="list-group-item sortable-item" data-id="2">
 								<button type="button" class="sortable-handle" aria-label="Move Petra Králová"></button>
 								<span class="avatar theme-success">PK</span>
 								<span class="list-row-text">Petra Králová<small>UI designer</small></span>
+								<div class="dropdown ms-auto">
+									<button type="button" class="btn btn-xs btn-icon btn-text" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions of Petra Králová"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+									<ul class="dropdown-menu dropdown-menu-end">
+										<li><button type="button" class="dropdown-item" data-sortable-move="up"><i class="bi bi-arrow-up me-2" aria-hidden="true"></i>Move up</button></li>
+										<li><button type="button" class="dropdown-item" data-sortable-move="down"><i class="bi bi-arrow-down me-2" aria-hidden="true"></i>Move down</button></li>
+									</ul>
+								</div>
 							</li>
 							<li class="list-group-item sortable-item" data-id="3">
 								<button type="button" class="sortable-handle" aria-label="Move Tomáš Malý"></button>
 								<span class="avatar theme-warning">TM</span>
 								<span class="list-row-text">Tomáš Malý<small>Developer</small></span>
+								<div class="dropdown ms-auto">
+									<button type="button" class="btn btn-xs btn-icon btn-text" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions of Tomáš Malý"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+									<ul class="dropdown-menu dropdown-menu-end">
+										<li><button type="button" class="dropdown-item" data-sortable-move="up"><i class="bi bi-arrow-up me-2" aria-hidden="true"></i>Move up</button></li>
+										<li><button type="button" class="dropdown-item" data-sortable-move="down"><i class="bi bi-arrow-down me-2" aria-hidden="true"></i>Move down</button></li>
+									</ul>
+								</div>
 							</li>
 							<li class="list-group-item sortable-item" data-id="4">
 								<button type="button" class="sortable-handle" aria-label="Move Eva Horáková"></button>
 								<span class="avatar theme-info">EH</span>
 								<span class="list-row-text">Eva Horáková<small>Copywriter</small></span>
+								<div class="dropdown ms-auto">
+									<button type="button" class="btn btn-xs btn-icon btn-text" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions of Eva Horáková"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+									<ul class="dropdown-menu dropdown-menu-end">
+										<li><button type="button" class="dropdown-item" data-sortable-move="up"><i class="bi bi-arrow-up me-2" aria-hidden="true"></i>Move up</button></li>
+										<li><button type="button" class="dropdown-item" data-sortable-move="down"><i class="bi bi-arrow-down me-2" aria-hidden="true"></i>Move down</button></li>
+									</ul>
+								</div>
 							</li>
 							<li class="list-group-item sortable-item" data-id="5">
 								<button type="button" class="sortable-handle" aria-label="Move Martin Dvořák"></button>
 								<span class="avatar">MD</span>
 								<span class="list-row-text">Martin Dvořák<small>Support</small></span>
+								<div class="dropdown ms-auto">
+									<button type="button" class="btn btn-xs btn-icon btn-text" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions of Martin Dvořák"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+									<ul class="dropdown-menu dropdown-menu-end">
+										<li><button type="button" class="dropdown-item" data-sortable-move="up"><i class="bi bi-arrow-up me-2" aria-hidden="true"></i>Move up</button></li>
+										<li><button type="button" class="dropdown-item" data-sortable-move="down"><i class="bi bi-arrow-down me-2" aria-hidden="true"></i>Move down</button></li>
+									</ul>
+								</div>
 							</li>
 						</ul>
+					</div>
+
+					<!-- a tree of categories: data-sortable-depth allows three levels, every item has its list (an empty one is
+						hidden); over the middle of a row the dragged one goes into it, the arrows Right and Left change the level -->
+					<div class="content-box flex-grow-1">
+						<header class="mb-4 pb-2 border-bottom">
+							<h2 class="h5 mb-1">Tree of categories</h2>
+							<p class="mb-0 text-body-secondary">Drop a row on the middle of another to put it inside, at most three levels; by the keyboard Right and Left change the level, the menu of a row does every step by a click.</p>
+						</header>
+						<ul class="list-group sortable" id="demo-tree" data-sortable-depth="3">
+							<li class="list-group-item sortable-item" data-id="quality">
+								<button type="button" class="sortable-handle" aria-label="Move Quality"></button>
+								<i class="bi bi-folder" aria-hidden="true"></i>
+								<span class="list-row-text">Quality</span>
+								<div class="dropdown ms-auto">
+									<button type="button" class="btn btn-xs btn-icon btn-text" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions of Quality"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+									<ul class="dropdown-menu dropdown-menu-end">
+										<li><button type="button" class="dropdown-item" data-sortable-move="up"><i class="bi bi-arrow-up me-2" aria-hidden="true"></i>Move up</button></li>
+										<li><button type="button" class="dropdown-item" data-sortable-move="down"><i class="bi bi-arrow-down me-2" aria-hidden="true"></i>Move down</button></li>
+										<li><button type="button" class="dropdown-item" data-sortable-move="in"><i class="bi bi-indent me-2" aria-hidden="true"></i>Move into the item above</button></li>
+										<li><button type="button" class="dropdown-item" data-sortable-move="out"><i class="bi bi-unindent me-2" aria-hidden="true"></i>Move out of its parent</button></li>
+									</ul>
+								</div>
+								<ul class="list-group sortable sortable-nested">
+									<li class="list-group-item sortable-item" data-id="quality.iso">
+										<button type="button" class="sortable-handle" aria-label="Move ISO 9001"></button>
+										<i class="bi bi-folder" aria-hidden="true"></i>
+										<span class="list-row-text">ISO 9001</span>
+										<div class="dropdown ms-auto">
+											<button type="button" class="btn btn-xs btn-icon btn-text" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions of ISO 9001"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+											<ul class="dropdown-menu dropdown-menu-end">
+												<li><button type="button" class="dropdown-item" data-sortable-move="up"><i class="bi bi-arrow-up me-2" aria-hidden="true"></i>Move up</button></li>
+												<li><button type="button" class="dropdown-item" data-sortable-move="down"><i class="bi bi-arrow-down me-2" aria-hidden="true"></i>Move down</button></li>
+												<li><button type="button" class="dropdown-item" data-sortable-move="in"><i class="bi bi-indent me-2" aria-hidden="true"></i>Move into the item above</button></li>
+												<li><button type="button" class="dropdown-item" data-sortable-move="out"><i class="bi bi-unindent me-2" aria-hidden="true"></i>Move out of its parent</button></li>
+											</ul>
+										</div>
+										<ul class="list-group sortable sortable-nested">
+											<li class="list-group-item sortable-item" data-id="quality.iso.procedures">
+												<button type="button" class="sortable-handle" aria-label="Move Procedures"></button>
+												<i class="bi bi-folder" aria-hidden="true"></i>
+												<span class="list-row-text">Procedures</span>
+												<div class="dropdown ms-auto">
+													<button type="button" class="btn btn-xs btn-icon btn-text" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions of Procedures"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+													<ul class="dropdown-menu dropdown-menu-end">
+														<li><button type="button" class="dropdown-item" data-sortable-move="up"><i class="bi bi-arrow-up me-2" aria-hidden="true"></i>Move up</button></li>
+														<li><button type="button" class="dropdown-item" data-sortable-move="down"><i class="bi bi-arrow-down me-2" aria-hidden="true"></i>Move down</button></li>
+														<li><button type="button" class="dropdown-item" data-sortable-move="in"><i class="bi bi-indent me-2" aria-hidden="true"></i>Move into the item above</button></li>
+														<li><button type="button" class="dropdown-item" data-sortable-move="out"><i class="bi bi-unindent me-2" aria-hidden="true"></i>Move out of its parent</button></li>
+													</ul>
+												</div>
+												<ul class="list-group sortable sortable-nested"></ul>
+											</li>
+											<li class="list-group-item sortable-item" data-id="quality.iso.forms">
+												<button type="button" class="sortable-handle" aria-label="Move Forms"></button>
+												<i class="bi bi-folder" aria-hidden="true"></i>
+												<span class="list-row-text">Forms</span>
+												<div class="dropdown ms-auto">
+													<button type="button" class="btn btn-xs btn-icon btn-text" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions of Forms"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+													<ul class="dropdown-menu dropdown-menu-end">
+														<li><button type="button" class="dropdown-item" data-sortable-move="up"><i class="bi bi-arrow-up me-2" aria-hidden="true"></i>Move up</button></li>
+														<li><button type="button" class="dropdown-item" data-sortable-move="down"><i class="bi bi-arrow-down me-2" aria-hidden="true"></i>Move down</button></li>
+														<li><button type="button" class="dropdown-item" data-sortable-move="in"><i class="bi bi-indent me-2" aria-hidden="true"></i>Move into the item above</button></li>
+														<li><button type="button" class="dropdown-item" data-sortable-move="out"><i class="bi bi-unindent me-2" aria-hidden="true"></i>Move out of its parent</button></li>
+													</ul>
+												</div>
+												<ul class="list-group sortable sortable-nested"></ul>
+											</li>
+										</ul>
+									</li>
+									<li class="list-group-item sortable-item" data-id="quality.audits">
+										<button type="button" class="sortable-handle" aria-label="Move Audits"></button>
+										<i class="bi bi-folder" aria-hidden="true"></i>
+										<span class="list-row-text">Audits</span>
+										<div class="dropdown ms-auto">
+											<button type="button" class="btn btn-xs btn-icon btn-text" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions of Audits"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+											<ul class="dropdown-menu dropdown-menu-end">
+												<li><button type="button" class="dropdown-item" data-sortable-move="up"><i class="bi bi-arrow-up me-2" aria-hidden="true"></i>Move up</button></li>
+												<li><button type="button" class="dropdown-item" data-sortable-move="down"><i class="bi bi-arrow-down me-2" aria-hidden="true"></i>Move down</button></li>
+												<li><button type="button" class="dropdown-item" data-sortable-move="in"><i class="bi bi-indent me-2" aria-hidden="true"></i>Move into the item above</button></li>
+												<li><button type="button" class="dropdown-item" data-sortable-move="out"><i class="bi bi-unindent me-2" aria-hidden="true"></i>Move out of its parent</button></li>
+											</ul>
+										</div>
+										<ul class="list-group sortable sortable-nested"></ul>
+									</li>
+								</ul>
+							</li>
+							<li class="list-group-item sortable-item" data-id="logistics">
+								<button type="button" class="sortable-handle" aria-label="Move Logistics"></button>
+								<i class="bi bi-folder" aria-hidden="true"></i>
+								<span class="list-row-text">Logistics</span>
+								<div class="dropdown ms-auto">
+									<button type="button" class="btn btn-xs btn-icon btn-text" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions of Logistics"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+									<ul class="dropdown-menu dropdown-menu-end">
+										<li><button type="button" class="dropdown-item" data-sortable-move="up"><i class="bi bi-arrow-up me-2" aria-hidden="true"></i>Move up</button></li>
+										<li><button type="button" class="dropdown-item" data-sortable-move="down"><i class="bi bi-arrow-down me-2" aria-hidden="true"></i>Move down</button></li>
+										<li><button type="button" class="dropdown-item" data-sortable-move="in"><i class="bi bi-indent me-2" aria-hidden="true"></i>Move into the item above</button></li>
+										<li><button type="button" class="dropdown-item" data-sortable-move="out"><i class="bi bi-unindent me-2" aria-hidden="true"></i>Move out of its parent</button></li>
+									</ul>
+								</div>
+								<ul class="list-group sortable sortable-nested">
+									<li class="list-group-item sortable-item" data-id="logistics.shipping">
+										<button type="button" class="sortable-handle" aria-label="Move Shipping"></button>
+										<i class="bi bi-folder" aria-hidden="true"></i>
+										<span class="list-row-text">Shipping</span>
+										<div class="dropdown ms-auto">
+											<button type="button" class="btn btn-xs btn-icon btn-text" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions of Shipping"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+											<ul class="dropdown-menu dropdown-menu-end">
+												<li><button type="button" class="dropdown-item" data-sortable-move="up"><i class="bi bi-arrow-up me-2" aria-hidden="true"></i>Move up</button></li>
+												<li><button type="button" class="dropdown-item" data-sortable-move="down"><i class="bi bi-arrow-down me-2" aria-hidden="true"></i>Move down</button></li>
+												<li><button type="button" class="dropdown-item" data-sortable-move="in"><i class="bi bi-indent me-2" aria-hidden="true"></i>Move into the item above</button></li>
+												<li><button type="button" class="dropdown-item" data-sortable-move="out"><i class="bi bi-unindent me-2" aria-hidden="true"></i>Move out of its parent</button></li>
+											</ul>
+										</div>
+										<ul class="list-group sortable sortable-nested"></ul>
+									</li>
+									<li class="list-group-item sortable-item" data-id="logistics.warehouse">
+										<button type="button" class="sortable-handle" aria-label="Move Warehouse"></button>
+										<i class="bi bi-folder" aria-hidden="true"></i>
+										<span class="list-row-text">Warehouse</span>
+										<div class="dropdown ms-auto">
+											<button type="button" class="btn btn-xs btn-icon btn-text" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions of Warehouse"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+											<ul class="dropdown-menu dropdown-menu-end">
+												<li><button type="button" class="dropdown-item" data-sortable-move="up"><i class="bi bi-arrow-up me-2" aria-hidden="true"></i>Move up</button></li>
+												<li><button type="button" class="dropdown-item" data-sortable-move="down"><i class="bi bi-arrow-down me-2" aria-hidden="true"></i>Move down</button></li>
+												<li><button type="button" class="dropdown-item" data-sortable-move="in"><i class="bi bi-indent me-2" aria-hidden="true"></i>Move into the item above</button></li>
+												<li><button type="button" class="dropdown-item" data-sortable-move="out"><i class="bi bi-unindent me-2" aria-hidden="true"></i>Move out of its parent</button></li>
+											</ul>
+										</div>
+										<ul class="list-group sortable sortable-nested"></ul>
+									</li>
+								</ul>
+							</li>
+							<li class="list-group-item sortable-item" data-id="hr">
+								<button type="button" class="sortable-handle" aria-label="Move HR"></button>
+								<i class="bi bi-folder" aria-hidden="true"></i>
+								<span class="list-row-text">HR</span>
+								<div class="dropdown ms-auto">
+									<button type="button" class="btn btn-xs btn-icon btn-text" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions of HR"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+									<ul class="dropdown-menu dropdown-menu-end">
+										<li><button type="button" class="dropdown-item" data-sortable-move="up"><i class="bi bi-arrow-up me-2" aria-hidden="true"></i>Move up</button></li>
+										<li><button type="button" class="dropdown-item" data-sortable-move="down"><i class="bi bi-arrow-down me-2" aria-hidden="true"></i>Move down</button></li>
+										<li><button type="button" class="dropdown-item" data-sortable-move="in"><i class="bi bi-indent me-2" aria-hidden="true"></i>Move into the item above</button></li>
+										<li><button type="button" class="dropdown-item" data-sortable-move="out"><i class="bi bi-unindent me-2" aria-hidden="true"></i>Move out of its parent</button></li>
+									</ul>
+								</div>
+								<ul class="list-group sortable sortable-nested"></ul>
+							</li>
+							<li class="list-group-item sortable-item" data-id="safety">
+								<button type="button" class="sortable-handle" aria-label="Move Safety"></button>
+								<i class="bi bi-folder" aria-hidden="true"></i>
+								<span class="list-row-text">Safety</span>
+								<div class="dropdown ms-auto">
+									<button type="button" class="btn btn-xs btn-icon btn-text" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions of Safety"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+									<ul class="dropdown-menu dropdown-menu-end">
+										<li><button type="button" class="dropdown-item" data-sortable-move="up"><i class="bi bi-arrow-up me-2" aria-hidden="true"></i>Move up</button></li>
+										<li><button type="button" class="dropdown-item" data-sortable-move="down"><i class="bi bi-arrow-down me-2" aria-hidden="true"></i>Move down</button></li>
+										<li><button type="button" class="dropdown-item" data-sortable-move="in"><i class="bi bi-indent me-2" aria-hidden="true"></i>Move into the item above</button></li>
+										<li><button type="button" class="dropdown-item" data-sortable-move="out"><i class="bi bi-unindent me-2" aria-hidden="true"></i>Move out of its parent</button></li>
+									</ul>
+								</div>
+								<ul class="list-group sortable sortable-nested"></ul>
+							</li>
+						</ul>
+						<p class="small text-body-secondary mt-4 mb-2">Sent to the server (<code>SortableList.serialize()</code>)</p>
+						<pre class="small bg-body-tertiary rounded p-3 mb-0 overflow-auto" style="max-height: 16rem" id="demo-tree-order"></pre>
 					</div>
 				</div>
 
@@ -581,7 +789,7 @@
 						<header class="mb-4 pb-2 border-bottom d-flex flex-wrap justify-content-between align-items-end gap-3">
 							<div>
 								<h2 class="h5 mb-1">Menu of the administration</h2>
-								<p class="mb-0 text-body-secondary">The links the packages add, in the order of the sidebar.</p>
+								<p class="mb-0 text-body-secondary">The links the packages add, in the order of the sidebar: drag them, or move them by their menu.</p>
 							</div>
 							<button type="button" class="btn btn-primary btn-sm" id="demo-menu-save" disabled>Save order</button>
 						</header>
@@ -593,6 +801,13 @@
 								<i class="bi bi-house-door" aria-hidden="true"></i>
 								<span class="list-row-text">Dashboard</span>
 								<span class="badge badge-subtle">Backend</span>
+								<div class="dropdown ms-auto">
+									<button type="button" class="btn btn-xs btn-icon btn-text" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions of Dashboard"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+									<ul class="dropdown-menu dropdown-menu-end">
+										<li><button type="button" class="dropdown-item" data-sortable-move="up"><i class="bi bi-arrow-up me-2" aria-hidden="true"></i>Move up</button></li>
+										<li><button type="button" class="dropdown-item" data-sortable-move="down"><i class="bi bi-arrow-down me-2" aria-hidden="true"></i>Move down</button></li>
+									</ul>
+								</div>
 							</li>
 						</ul>
 
@@ -603,19 +818,47 @@
 								<i class="bi bi-journal-text" aria-hidden="true"></i>
 								<span class="list-row-text">Blog<small>A group of links</small></span>
 								<span class="badge badge-subtle theme-primary">Blog</span>
+								<div class="dropdown ms-auto">
+									<button type="button" class="btn btn-xs btn-icon btn-text" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions of Blog"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+									<ul class="dropdown-menu dropdown-menu-end">
+										<li><button type="button" class="dropdown-item" data-sortable-move="up"><i class="bi bi-arrow-up me-2" aria-hidden="true"></i>Move up</button></li>
+										<li><button type="button" class="dropdown-item" data-sortable-move="down"><i class="bi bi-arrow-down me-2" aria-hidden="true"></i>Move down</button></li>
+									</ul>
+								</div>
 								<ul class="list-group sortable sortable-nested" data-sortable-group="menu" data-sortable-empty="Drop a link here">
 									<li class="list-group-item sortable-item" data-id="blog.articles">
 										<button type="button" class="sortable-handle" aria-label="Move Articles"></button>
 										<span class="list-row-text">Articles</span>
+										<div class="dropdown ms-auto">
+											<button type="button" class="btn btn-xs btn-icon btn-text" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions of Articles"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+											<ul class="dropdown-menu dropdown-menu-end">
+												<li><button type="button" class="dropdown-item" data-sortable-move="up"><i class="bi bi-arrow-up me-2" aria-hidden="true"></i>Move up</button></li>
+												<li><button type="button" class="dropdown-item" data-sortable-move="down"><i class="bi bi-arrow-down me-2" aria-hidden="true"></i>Move down</button></li>
+											</ul>
+										</div>
 									</li>
 									<li class="list-group-item sortable-item" data-id="blog.categories">
 										<button type="button" class="sortable-handle" aria-label="Move Categories"></button>
 										<span class="list-row-text">Categories</span>
+										<div class="dropdown ms-auto">
+											<button type="button" class="btn btn-xs btn-icon btn-text" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions of Categories"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+											<ul class="dropdown-menu dropdown-menu-end">
+												<li><button type="button" class="dropdown-item" data-sortable-move="up"><i class="bi bi-arrow-up me-2" aria-hidden="true"></i>Move up</button></li>
+												<li><button type="button" class="dropdown-item" data-sortable-move="down"><i class="bi bi-arrow-down me-2" aria-hidden="true"></i>Move down</button></li>
+											</ul>
+										</div>
 									</li>
 									<li class="list-group-item sortable-item" data-id="blog.comments">
 										<button type="button" class="sortable-handle" aria-label="Move Comments"></button>
 										<span class="list-row-text">Comments</span>
 										<span class="badge badge-sm badge-subtle theme-primary rounded-pill">3</span>
+										<div class="dropdown ms-auto">
+											<button type="button" class="btn btn-xs btn-icon btn-text" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions of Comments"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+											<ul class="dropdown-menu dropdown-menu-end">
+												<li><button type="button" class="dropdown-item" data-sortable-move="up"><i class="bi bi-arrow-up me-2" aria-hidden="true"></i>Move up</button></li>
+												<li><button type="button" class="dropdown-item" data-sortable-move="down"><i class="bi bi-arrow-down me-2" aria-hidden="true"></i>Move down</button></li>
+											</ul>
+										</div>
 									</li>
 								</ul>
 							</li>
@@ -624,12 +867,26 @@
 								<i class="bi bi-file-earmark-text" aria-hidden="true"></i>
 								<span class="list-row-text">Pages</span>
 								<span class="badge badge-subtle theme-success">Static pages</span>
+								<div class="dropdown ms-auto">
+									<button type="button" class="btn btn-xs btn-icon btn-text" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions of Pages"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+									<ul class="dropdown-menu dropdown-menu-end">
+										<li><button type="button" class="dropdown-item" data-sortable-move="up"><i class="bi bi-arrow-up me-2" aria-hidden="true"></i>Move up</button></li>
+										<li><button type="button" class="dropdown-item" data-sortable-move="down"><i class="bi bi-arrow-down me-2" aria-hidden="true"></i>Move down</button></li>
+									</ul>
+								</div>
 							</li>
 							<li class="list-group-item sortable-item" data-id="gallery">
 								<button type="button" class="sortable-handle" aria-label="Move Gallery"></button>
 								<i class="bi bi-images" aria-hidden="true"></i>
 								<span class="list-row-text">Gallery</span>
 								<span class="badge badge-subtle theme-success">Static pages</span>
+								<div class="dropdown ms-auto">
+									<button type="button" class="btn btn-xs btn-icon btn-text" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions of Gallery"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+									<ul class="dropdown-menu dropdown-menu-end">
+										<li><button type="button" class="dropdown-item" data-sortable-move="up"><i class="bi bi-arrow-up me-2" aria-hidden="true"></i>Move up</button></li>
+										<li><button type="button" class="dropdown-item" data-sortable-move="down"><i class="bi bi-arrow-down me-2" aria-hidden="true"></i>Move down</button></li>
+									</ul>
+								</div>
 							</li>
 						</ul>
 
@@ -640,12 +897,26 @@
 								<i class="bi bi-box-seam" aria-hidden="true"></i>
 								<span class="list-row-text">Products</span>
 								<span class="badge badge-subtle theme-warning">Commerce</span>
+								<div class="dropdown ms-auto">
+									<button type="button" class="btn btn-xs btn-icon btn-text" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions of Products"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+									<ul class="dropdown-menu dropdown-menu-end">
+										<li><button type="button" class="dropdown-item" data-sortable-move="up"><i class="bi bi-arrow-up me-2" aria-hidden="true"></i>Move up</button></li>
+										<li><button type="button" class="dropdown-item" data-sortable-move="down"><i class="bi bi-arrow-down me-2" aria-hidden="true"></i>Move down</button></li>
+									</ul>
+								</div>
 							</li>
 							<li class="list-group-item sortable-item" data-id="commerce.orders">
 								<button type="button" class="sortable-handle" aria-label="Move Orders"></button>
 								<i class="bi bi-receipt" aria-hidden="true"></i>
 								<span class="list-row-text">Orders</span>
 								<span class="badge badge-subtle theme-warning">Commerce</span>
+								<div class="dropdown ms-auto">
+									<button type="button" class="btn btn-xs btn-icon btn-text" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Actions of Orders"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+									<ul class="dropdown-menu dropdown-menu-end">
+										<li><button type="button" class="dropdown-item" data-sortable-move="up"><i class="bi bi-arrow-up me-2" aria-hidden="true"></i>Move up</button></li>
+										<li><button type="button" class="dropdown-item" data-sortable-move="down"><i class="bi bi-arrow-down me-2" aria-hidden="true"></i>Move down</button></li>
+									</ul>
+								</div>
 							</li>
 						</ul>
 
@@ -669,7 +940,7 @@
 		</div>
 	</div>
 </div>
-
+
 
 <!-- the layout of the demo: variants of the navbar and of the brand, tried live and remembered (demo only) -->
 <button type="button" class="btn btn-primary btn-sm demo-customize" data-bs-toggle="offcanvas" data-bs-target="#demo-layout" aria-controls="demo-layout">
@@ -864,7 +1135,7 @@
 
 <!-- javascript library -->
 <script src="lib/bootstrap.bundle.min.js" defer></script>
-<script src="lib/nanobar.min.js" defer></script>
+<script src="lib/nanobar.min.js" defer></script>
 
 </body>
 </html>
