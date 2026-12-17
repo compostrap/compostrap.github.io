@@ -15,7 +15,7 @@
 	},
 	"devDependencies": {
 		"sass": "^1.97.1",
-		"vite": "^6.4.5"
+		"vite": "^6.4.6"
 	},
 	"scripts": {
 		"dev": "vite",
